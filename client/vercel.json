@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "headers": [
+    {
+      "source": "/(images/.*|hero-.*|holiday-.*|premium_.*|arabia-beyond-.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!images/|robots\\.txt|sitemap\\.xml|.*\\.(?:png|jpe?g|webp|avif|svg|ico|mp4|webm|woff2?|css|js|json|map)$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+name: Build and Deploy to Azure App Service
+
+on:
+  workflow_dispatch:
+
+env:
+  AZURE_WEBAPP_NAME: cltp
+  NODE_VERSION: '20.x'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Build Frontend (Vite)
+        run: |
+          cd client
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm run build
+
+      - name: Build Backend (TypeScript)
+        run: |
+          cd server
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm run build
+          # Copy static JSON data files (adminStore, airports, commissionConfig, etc.) into dist/data
+          mkdir -p dist/data
+          cp -r src/data/* dist/data/
+          # Keep only production runtime dependencies in the deployment zip
+          npm prune --omit=dev
+
+      - name: Prepare Deployment Package
+        run: |
+          rm -rf server/public
+          mkdir -p server/public
+          cp -r client/dist/* server/public/
+          cd server
+          zip -r ../release.zip . -x ".env*" "src/*" "*.ts" "*.log" "test*" "dist/data/enquiryStore.json"
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: release.zip
