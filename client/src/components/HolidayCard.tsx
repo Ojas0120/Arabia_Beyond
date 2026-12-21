@@ -16,12 +16,13 @@ export default function HolidayCard({ holiday, campaignCode }: HolidayCardProps)
 
   return (
     <article className="group bg-white rounded-[24px] overflow-hidden border border-[#E6DEC8] hover:border-[#C4942E] shadow-[0_10px_32px_-18px_rgba(11,66,50,0.28)] hover:shadow-[0_22px_50px_-20px_rgba(11,66,50,0.34)] transition-all duration-500 flex flex-col">
-      <Link to={`/holidays/${holiday.slug}`} className="relative h-64 overflow-hidden block">
+      <Link to={`/holidays/${holiday.slug}`} className="relative aspect-[16/9] w-full overflow-hidden block bg-[#0B4232]">
         <ResilientImage
           src={holiday.heroImage}
           alt={holiday.title}
+          loading="eager"
           containerClassName="w-full h-full"
-          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+          className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 pointer-events-none" />
 

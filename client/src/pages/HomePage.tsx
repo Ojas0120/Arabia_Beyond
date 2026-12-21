@@ -223,9 +223,7 @@ export default function HomePage() {
               onError={(e) => {
                 e.currentTarget.style.opacity = '0';
               }}
-              className={`w-full h-full object-cover object-center transition-opacity duration-700 ${
-                prefersReducedMotion ? '' : 'animate-kenburns'
-              }`}
+              className="w-full h-full object-cover object-center transition-opacity duration-700"
             />
           )}
         </div>
@@ -390,44 +388,48 @@ export default function HomePage() {
                 <Link
                   key={dest.slug}
                   to={`/destinations/${dest.slug}`}
-                  className="group relative rounded-[28px] overflow-hidden border border-[#E6DEC8] hover:border-[#C4942E] shadow-[0_14px_40px_-20px_rgba(11,66,50,0.3)] transition-all duration-500 flex flex-col bg-white"
+                  className="group rounded-[28px] overflow-hidden border border-[#E6DEC8] hover:border-[#C4942E] shadow-[0_14px_40px_-20px_rgba(11,66,50,0.22)] hover:shadow-[0_22px_50px_-20px_rgba(11,66,50,0.3)] transition-all duration-500 flex flex-col bg-white"
                 >
-                  <div className="relative h-[400px] sm:h-[450px] overflow-hidden">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B4232]">
                     <ResilientImage
                       src={dest.cardImage}
                       alt={dest.gatewayLabel}
+                      loading="eager"
                       containerClassName="w-full h-full"
-                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                      className="w-full h-full object-cover object-center"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#061C15]/[0.92] via-[#061C15]/[0.32] to-transparent pointer-events-none" />
-
                     {isSaudi && (
-                      <div className="absolute top-5 start-5">
+                      <div className="absolute top-4 start-4 z-10">
                         <span className="px-3.5 py-1.5 rounded-full bg-[#C4942E] text-white text-[10px] font-extrabold uppercase tracking-[0.18em] shadow-md">
                           {isRtl ? 'المجموعة الرئيسية · 5 تجارب' : 'Flagship Collection · 5 Concepts'}
                         </span>
                       </div>
                     )}
+                  </div>
 
-                    <div className="absolute bottom-6 start-6 end-6 space-y-3">
-                      <span className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#E8C56E] block">
+                  <div className="p-6 flex flex-col flex-1 justify-between space-y-4">
+                    <div className="space-y-2.5">
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#9C721B] block">
                         {isSaudi ? 'A Journey of Discovery' : dest.eyebrow}
                       </span>
-                      <h3 className="font-display text-4xl font-bold text-white leading-tight">
+                      <h3 className="font-display text-3xl sm:text-4xl font-bold text-[#0F241D] leading-tight group-hover:text-[#0B4232] transition-colors">
                         {dest.gatewayLabel}
                       </h3>
-                      <p className="text-sm text-white/90 leading-relaxed">{dest.tagline}</p>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
+                      <p className="text-sm text-[#4F635B] leading-relaxed">{dest.tagline}</p>
+                    </div>
+
+                    <div className="space-y-3 pt-2">
+                      <div className="flex flex-wrap gap-1.5">
                         {dest.pillars.slice(0, 4).map((p) => (
                           <span
                             key={p}
-                            className="px-2.5 py-1 rounded-full bg-white/[0.15] backdrop-blur-md border border-white/25 text-[10px] font-semibold text-white"
+                            className="px-2.5 py-1 rounded-full bg-[#FAF7F0] border border-[#E6DEC8] text-[10px] font-semibold text-[#374B44]"
                           >
                             {p}
                           </span>
                         ))}
                       </div>
-                      <div className="pt-2 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#E8C56E] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform">
+                      <div className="pt-2 border-t border-[#EFE9DB] inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0B4232] group-hover:text-[#9C721B] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all">
                         Explore {dest.name} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                       </div>
                     </div>
@@ -643,32 +645,36 @@ export default function HomePage() {
             {featuredExperiences.map((exp) => (
               <div
                 key={exp.id}
-                className="group relative h-[380px] rounded-[24px] overflow-hidden border border-[#E6DEC8] hover:border-[#C4942E] shadow-[0_12px_32px_-18px_rgba(11,66,50,0.3)] transition-all duration-500"
+                className="group bg-white rounded-[24px] overflow-hidden border border-[#E6DEC8] hover:border-[#C4942E] shadow-[0_12px_32px_-18px_rgba(11,66,50,0.22)] hover:shadow-[0_20px_44px_-18px_rgba(11,66,50,0.28)] transition-all duration-500 flex flex-col"
               >
-                <ResilientImage
-                  src={exp.image}
-                  alt={exp.title}
-                  containerClassName="absolute inset-0 w-full h-full"
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061C15]/[0.92] via-[#061C15]/30 to-transparent pointer-events-none" />
-                <div className="relative h-full p-6 flex flex-col justify-between z-10">
-                  <div className="flex items-center justify-between gap-2">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B4232]">
+                  <ResilientImage
+                    src={exp.image}
+                    alt={exp.title}
+                    loading="eager"
+                    containerClassName="w-full h-full"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute top-3.5 start-3.5 end-3.5 flex items-center justify-between gap-2 z-10">
                     <span className="px-3 py-1 rounded-full bg-white/95 text-[#0B4232] text-[10px] font-extrabold uppercase tracking-[0.15em] shadow-sm">
                       {exp.categoryLabel}
                     </span>
-                    <span className="text-[11px] font-semibold text-white drop-shadow-sm">
+                    <span className="px-2.5 py-1 rounded-full bg-[#0B4232]/85 text-white text-[10px] font-semibold">
                       {exp.destinationLabel}
                     </span>
                   </div>
+                </div>
 
+                <div className="p-6 flex flex-col flex-1 justify-between space-y-4">
                   <div className="space-y-2">
-                    <h3 className="font-display text-3xl font-bold text-white leading-tight">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#0F241D] leading-tight group-hover:text-[#0B4232] transition-colors">
                       {exp.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#4F635B] leading-relaxed">
                       {exp.description}
                     </p>
+                  </div>
+                  <div className="pt-3 border-t border-[#EFE9DB]">
                     <button
                       type="button"
                       onClick={() =>
@@ -678,7 +684,7 @@ export default function HomePage() {
                           experienceTitle: exp.title,
                         })
                       }
-                      className="pt-2 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#E8C56E] hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0B4232] hover:text-[#9C721B] transition-colors"
                     >
                       {t('expAdd')} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                     </button>
@@ -743,12 +749,13 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-[28px] overflow-hidden border border-[#E8C56E]/35 shadow-[0_28px_70px_rgba(0,0,0,0.4)] aspect-[16/10]">
+              <div className="relative rounded-[28px] overflow-hidden border border-[#E8C56E]/35 shadow-[0_28px_70px_rgba(0,0,0,0.4)] aspect-[16/9]">
                 <ResilientImage
                   src={IMG.firstClass}
                   alt="First and Business Class Private Suite"
+                  loading="eager"
                   containerClassName="w-full h-full"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-5 start-6 end-6 flex flex-wrap items-center justify-between gap-2 text-xs text-white/95">
